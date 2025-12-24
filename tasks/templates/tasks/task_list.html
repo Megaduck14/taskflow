@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Your Tasks</h1>
+
+<a class="btn" href="{% url 'task-create' %}">➕ Create New Task</a>
+
+<div class="task-columns">
+
+    <!-- HIGH PRIORITY -->
+    <div class="column">
+        <h2>🔥 High Priority</h2>
+        {% for task in high %}
+            <div class="task-card">
+                <span class="task-title {% if task.completed %}completed{% endif %}">
+                    {{ task.title }}
+                </span>
+
+                <div class="priority-badge priority-{{ task.priority }}">
+                    {{ task.get_priority_display }}
+                </div>
+
+                <small>{{ task.created_at|date:"Y-m-d H:i" }}</small>
+
+                <div class="task-actions">
+                    <a href="{% url 'task-toggle' task.pk %}">
+                        {% if task.completed %} Mark Undone {% else %} Mark Done {% endif %}
+                    </a>
+                    <a href="{% url 'task-edit' task.pk %}">Edit</a>
+                    <a href="{% url 'task-delete' task.pk %}">Delete</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>No high priority tasks</p>
+        {% endfor %}
+    </div>
+
+    <!-- MEDIUM PRIORITY -->
+    <div class="column">
+        <h2>⚡ Medium Priority</h2>
+        {% for task in medium %}
+            <div class="task-card">
+                <span class="task-title {% if task.completed %}completed{% endif %}">
+                    {{ task.title }}
+                </span>
+
+                <div class="priority-badge priority-{{ task.priority }}">
+                    {{ task.get_priority_display }}
+                </div>
+
+                <small>{{ task.created_at|date:"Y-m-d H:i" }}</small>
+
+                <div class="task-actions">
+                    <a href="{% url 'task-toggle' task.pk %}">
+                        {% if task.completed %} Mark Undone {% else %} Mark Done {% endif %}
+                    </a>
+                    <a href="{% url 'task-edit' task.pk %}">Edit</a>
+                    <a href="{% url 'task-delete' task.pk %}">Delete</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>No medium priority tasks</p>
+        {% endfor %}
+    </div>
+
+    <!-- LOW PRIORITY -->
+    <div class="column">
+        <h2>🧊 Low Priority</h2>
+        {% for task in low %}
+            <div class="task-card">
+                <span class="task-title {% if task.completed %}completed{% endif %}">
+                    {{ task.title }}
+                </span>
+
+                <div class="priority-badge priority-{{ task.priority }}">
+                    {{ task.get_priority_display }}
+                </div>
+
+                <small>{{ task.created_at|date:"Y-m-d H:i" }}</small>
+
+                <div class="task-actions">
+                    <a href="{% url 'task-toggle' task.pk %}">
+                        {% if task.completed %} Mark Undone {% else %} Mark Done {% endif %}
+                    </a>
+                    <a href="{% url 'task-edit' task.pk %}">Edit</a>
+                    <a href="{% url 'task-delete' task.pk %}">Delete</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>No low priority tasks</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

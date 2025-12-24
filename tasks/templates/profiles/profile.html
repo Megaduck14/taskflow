@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1> Your Profile </h1>
+
+<div class = "profile-box">
+    <img src="{{ user.profile.avatar.url }}" class="profile-avatar">
+
+    <form method = "POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button class="btn">Save Changes</button>
+    </form>
+</div>
+{% endblock %}

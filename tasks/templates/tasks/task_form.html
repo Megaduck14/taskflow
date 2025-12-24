@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>{{ form.instance.pk|yesno:"Edit Task,Create Task" }}</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="{{ form.title.id_for_label }}">Title</label>
+        {{ form.title }}
+    </div>
+
+    <div class="form-group">
+        <label for="{{ form.priority.id_for_label }}">Priority</label>
+        {{ form.priority }}
+    </div>
+    <div class for="{{ form.completed.id_for_label }}">Completed</label>
+        {{ form.completed }}
+    </div>
+
+    <button class="btn" type="submit">Save</button>
+</form>
+
+<div style="text-align:center; margin-top: 15px;">
+    <a href="{% url 'task-list' %}">⬅ Back to Tasks</a>
+</div>
+
+{% endblock %}
